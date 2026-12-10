@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北投・士林・陽明山 兩日吃玩手冊</title>
+<meta name="description" content="北車集合、金珠食堂、北投水美溫泉會館、士林夜市、冷水坑與青菜園的互動行程手冊，每間店附 Google 地圖連結，可自己加景點、排順序、產生路線。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2230; --ink-2:#2c3550; --paper:#f4eee2; --card:#fffdf8; --line:#e3d8c3; --muted:#6a6355;
+  --lantern:#c9402a; --lantern-soft:#fbe4dc; --lantern-ink:#8f2a18;
+  --gold:#b9801a; --gold-soft:#f6e8c8; --gold-ink:#76500a;
+  --moss:#3b6a52; --moss-soft:#dcebe1; --moss-ink:#24503a;
+  --slate:#4a5a78; --slate-soft:#e1e7f1; --slate-ink:#33415e;
+  --radius:14px;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e8a33d;outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff4e3;
+  background:
+   radial-gradient(760px 280px at 88% -30%, rgba(236,130,62,.38), transparent 62%),
+   radial-gradient(520px 220px at 6% 130%, rgba(201,64,42,.30), transparent 62%),
+   var(--ink)}
+.hero-in{max-width:980px;margin:0 auto;padding:30px 20px 26px;position:relative}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:#f2c98a;margin:0 0 6px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(28px,6.2vw,46px);line-height:1.18;margin:0 0 10px;letter-spacing:.02em}
+.hero p.sub{margin:0;color:#e9dcc5;max-width:34em;font-size:15px}
+.route-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.rchip{display:inline-flex;gap:8px;align-items:center;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,244,227,.1);border:1px solid rgba(255,244,227,.22)}
+.rchip b{font-weight:700;color:#ffd493}
+.lanterns{position:absolute;right:14px;top:-6px;display:flex;gap:10px;opacity:.95;pointer-events:none}
+.lanterns svg{width:34px;height:auto}
+.lanterns svg:nth-child(2){margin-top:14px}
+@media (max-width:520px){.lanterns{display:none}}
+
+/* ---------- tabs ---------- */
+.tabs-wrap{position:sticky;top:0;z-index:30;background:rgba(244,238,226,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;gap:8px}
+.tab{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 10px;font-weight:700;font-size:15px;color:var(--muted);transition:background .15s,color .15s,border-color .15s}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff4e3;border-color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:18px 16px 70px}
+.panel[hidden]{display:none}
+
+/* ---------- area colours ---------- */
+.a-city{--c:var(--slate);--c-soft:var(--slate-soft);--c-ink:var(--slate-ink)}
+.a-beitou{--c:var(--gold);--c-soft:var(--gold-soft);--c-ink:var(--gold-ink)}
+.a-shilin{--c:var(--lantern);--c-soft:var(--lantern-soft);--c-ink:var(--lantern-ink)}
+.a-yms{--c:var(--moss);--c-soft:var(--moss-soft);--c-ink:var(--moss-ink)}
+
+/* ---------- buttons / badges ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:var(--ink);color:#fff4e3;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;text-decoration:none;line-height:1.4}
+.btn svg{width:15px;height:15px;flex:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.soft{background:var(--c-soft,#eee);color:var(--c-ink,var(--ink));border-color:transparent}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.btn.on{background:var(--moss);border-color:var(--moss);color:#fff}
+.iconbtn{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0;font-size:15px}
+.iconbtn:hover{border-color:var(--ink)}
+.iconbtn[disabled]{opacity:.35;pointer-events:none}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--c-soft,#eee);color:var(--c-ink,var(--ink));line-height:1.7;white-space:nowrap}
+.badge.bib{background:#fff0c9;color:#6d4a00;border:1px solid #e9c46a}
+.badge.opt{background:#ece7da;color:#5a5446}
+.badge.warn{background:#ffe3df;color:#8c1d10;border:1px solid #f1a89f}
+
+/* ---------- plan tab ---------- */
+.datebar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:22px}
+.datebar .f{display:flex;flex-direction:column;gap:3px;flex:1 1 140px;min-width:0}
+.datebar label{font-size:13px;font-weight:700;color:var(--muted)}
+.datebar input[type=date]{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;width:100%;min-width:0}
+.datebar .hint{flex:1 1 100%;font-size:13px;color:var(--muted);margin:0}
+.day{margin-bottom:34px}
+.day-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.day-tag{font-family:var(--serif);font-weight:900;font-size:26px;line-height:1;padding:8px 14px;border-radius:12px;color:#fff;background:var(--lantern)}
+.day2 .day-tag{background:var(--moss)}
+.day-title{margin:0;font-size:17px;font-weight:700}
+.day-title small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.day-tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:14px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:5px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff4e3}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.tools-note{font-size:12.5px;color:var(--muted);flex-basis:100%;margin:0}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 11px)}
+.stop{position:relative;display:grid;grid-template-columns:36px 1fr;gap:10px;margin-bottom:12px}
+.node{width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;z-index:1;border:3px solid var(--paper);font-size:14px}
+.stop.is-opt .node{background:var(--paper);color:var(--c-ink);border:2px dashed var(--c)}
+.stop-body{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 13px 12px 18px;box-shadow:inset 5px 0 0 var(--c)}
+.stop.is-opt .stop-body{background:#fbf8f0;border-style:dashed}
+.stop-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.time{width:13em;max-width:100%;border:1.5px solid transparent;border-bottom:1.5px dashed var(--line);background:transparent;border-radius:6px;padding:2px 6px;font-weight:700;color:var(--c-ink);font-size:14px}
+.time:hover,.time:focus{border-color:var(--line);background:#fff}
+.stop h3{margin:0;font-size:18px;line-height:1.35}
+.stop p{margin:6px 0 0;font-size:14.5px}
+.meta{font-size:13px!important;color:var(--muted);margin-top:4px!important}
+.tip{font-size:13.5px!important;background:var(--c-soft);color:var(--c-ink);border-radius:10px;padding:6px 10px;margin-top:8px!important}
+.actions{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px}
+.actions .grow{flex:1}
+.moves{display:inline-flex;gap:4px}
+.day-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;padding-left:46px}
+.reset{margin-top:6px;text-align:center}
+
+/* ---------- explore tab ---------- */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;display:grid;gap:10px}
+.frow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.frow .lbl{font-size:12.5px;font-weight:700;color:var(--muted);min-width:3.2em}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff4e3;font-weight:700}
+.search{flex:1 1 200px;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
+.count{font-size:13.5px;color:var(--muted);margin:2px 2px 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 5px 0 var(--c)}
+.card h3{margin:0;font-size:17.5px;line-height:1.35}
+.card .tags{display:flex;flex-wrap:wrap;gap:5px}
+.card p{margin:0;font-size:14.5px}
+.card .info{font-size:13px;color:var(--muted);display:grid;gap:2px}
+.card .info span b{color:var(--ink);font-weight:700}
+.card .actions{margin-top:auto;padding-top:6px}
+.copy{border:0;background:transparent;padding:0 4px;color:var(--c-ink);font-weight:700;font-size:12.5px;text-decoration:underline}
+.empty{padding:34px 10px;text-align:center;color:var(--muted)}
+
+/* ---------- tips ---------- */
+.tips{display:grid;gap:12px}
+@media (min-width:760px){.tips{grid-template-columns:1fr 1fr}}
+.tip-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.tip-card h3{margin:0 0 6px;font-size:17px;display:flex;gap:8px;align-items:center}
+.tip-card ul{margin:0;padding-left:1.2em;font-size:14.5px}
+.tip-card li{margin:3px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+
+footer{max-width:980px;margin:0 auto;padding:6px 16px 60px;color:var(--muted);font-size:13px}
+footer details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
+footer summary{cursor:pointer;font-weight:700;color:var(--ink)}
+footer ul{margin:8px 0 0;padding-left:1.2em}
+footer li{margin:2px 0;word-break:break-all}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff4e3;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lanterns" aria-hidden="true">
+    <svg viewBox="0 0 40 78" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="0" width="4" height="10" fill="#d9a441"/><rect x="9" y="9" width="22" height="6" rx="2" fill="#d9a441"/><ellipse cx="20" cy="36" rx="17" ry="22" fill="#d2432b"/><path d="M20 14v44M9 18c4 10 4 28 0 36M31 18c-4 10-4 28 0 36" stroke="#8f2a18" stroke-width="1.4" fill="none"/><rect x="9" y="57" width="22" height="6" rx="2" fill="#d9a441"/><path d="M14 63v12M20 63v14M26 63v12" stroke="#d9a441" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 40 78" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="0" width="4" height="10" fill="#d9a441"/><rect x="9" y="9" width="22" height="6" rx="2" fill="#d9a441"/><ellipse cx="20" cy="36" rx="17" ry="22" fill="#e8873a"/><path d="M20 14v44M9 18c4 10 4 28 0 36M31 18c-4 10-4 28 0 36" stroke="#a24e14" stroke-width="1.4" fill="none"/><rect x="9" y="57" width="22" height="6" rx="2" fill="#d9a441"/><path d="M14 63v12M20 63v14M26 63v12" stroke="#d9a441" stroke-width="2" stroke-linecap="round"/></svg>
+  </div>
+  <div class="hero-in">
+    <p class="eyebrow">TAIPEI · 2 DAYS</p>
+    <h1>北投・士林・陽明山<br>兩日吃玩手冊</h1>
+    <p class="sub">住北投水美溫泉會館一晚。每間店都有 Google 地圖連結；想吃的、想逛的都能一鍵加進行程，排好順序再開地圖導航。</p>
+    <div class="route-chips">
+      <span class="rchip"><b>DAY 1</b> 北車 → 金珠食堂 → 北投 → 士林夜市</span>
+      <span class="rchip"><b>DAY 2</b> 退房 → 租車 → 冷水坑 → 青菜園</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist" aria-label="頁面分頁">
+    <button class="tab" role="tab" id="t-plan" aria-controls="p-plan" aria-selected="true" data-tab="plan">行程</button>
+    <button class="tab" role="tab" id="t-explore" aria-controls="p-explore" aria-selected="false" data-tab="explore">美食・景點</button>
+    <button class="tab" role="tab" id="t-tips" aria-controls="p-tips" aria-selected="false" data-tab="tips">注意事項</button>
+  </div>
+</div>
+
+<main>
+  <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
+    <div class="datebar">
+      <div class="f"><label for="d1">Day 1 日期</label><input type="date" id="d1"></div>
+      <div class="f"><label for="d2">Day 2 日期</label><input type="date" id="d2"></div>
+      <p class="hint" id="dateHint">填入日期後，行程與店家卡片會自動標出「那天可能公休」的店。</p>
+    </div>
+    <div id="planRoot"></div>
+    <div class="reset"><button class="btn ghost sm" id="resetBtn" type="button">還原預設行程</button></div>
+  </section>
+
+  <section class="panel" id="p-explore" role="tabpanel" aria-labelledby="t-explore" hidden>
+    <div class="filters">
+      <div class="frow" id="fArea"><span class="lbl">區域</span></div>
+      <div class="frow" id="fType"><span class="lbl">類型</span></div>
+      <div class="frow">
+        <span class="lbl">篩選</span>
+        <button class="chip" id="fBib" type="button" aria-pressed="false">只看米其林必比登</button>
+        <button class="chip" id="fOpen" type="button" aria-pressed="false">隱藏旅行日可能公休</button>
+        <input class="search" id="fQ" type="search" placeholder="搜尋店名、餐點、地址…" aria-label="搜尋">
+      </div>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="panel" id="p-tips" role="tabpanel" aria-labelledby="t-tips" hidden>
+    <div class="tips" id="tipsRoot"></div>
+  </section>
+</main>
+
+<footer>
+  <p>資料整理日期：2026-12-10。營業時間與公休來自公開網路文章與店家資訊，各來源之間常有出入，標示為「可能公休」的只是提醒；出發前請以 Google 地圖即時資訊或電話為準。</p>
+  <details>
+    <summary>資料來源</summary>
+    <ul>
+      <li>金珠食堂：chinchushihtang.weebly.com、foodpanda.com.tw、twincn.com</li>
+      <li>北投水美溫泉會館：supertaste.tvbs.com.tw/triplecoupon/352740、tw.hotels.com</li>
+      <li>北投美食：gofunit.com、supertaste.tvbs.com.tw/travel/339688、opentable.sg、today.line.me</li>
+      <li>士林夜市：travel.yam.com/article/127088、supertaste.tvbs.com.tw/pack/349426、tw.trip.com/blog/shilin-nightmarket、marieclaire.com.tw/lifestyle/taste/88630、mirrormedia.mg</li>
+      <li>陽明山：bunnyann.tw、travel.yam.com/article/123206 與 127974、smiletaiwan.cw.com.tw/article/3038、storm.mg/lifestyle/5047281</li>
+      <li>交通管制與停車：udn.com/news/story/7323/9376263、housefeel.com.tw、uptogo.com.tw</li>
+    </ul>
+  </details>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   資料：每個地點一筆。closed = 公休的星期（0=日 … 6=六）
+   ===================================================================== */
+var AREAS = {
+  beitou:{label:'北投・飯店周邊', cls:'a-beitou', days:[1,2]},
+  shilin:{label:'士林夜市', cls:'a-shilin', days:[1]},
+  yms:{label:'陽明山', cls:'a-yms', days:[2]},
+  city:{label:'北車・信義', cls:'a-city', days:[1]}
+};
+var TYPES = {meal:'正餐', snack:'小吃', sweet:'甜品飲料', bar:'宵夜小酌', sight:'景點・泡湯', stay:'住宿', svc:'其他'};
+var TYPE_FILTER = ['meal','snack','sweet','bar','sight'];
+
+var PLACES = [
+/* ---------------- 北車・信義 ---------------- */
+{id:'station',area:'city',type:'svc',hide:1,name:'台北車站',q:'台北車站',desc:'Day 1 集合點。站體很大，先約好出口或地標再碰面。'},
+{id:'jinzhu',area:'city',type:'meal',name:'金珠食堂',addr:'台北市信義區福德街80號1樓',tel:'02-2727-8893',
+  hours:'11:00–14:00、17:00–19:30',closed:[0],closedNote:'外送平台只列週一至週六營業，週日請先電話確認',
+  desc:'夫妻經營的家常食堂：招牌梅干扣肉、東坡肉，另有當天現買的午仔魚等鮮魚配四樣小菜，內用附每日換的湯。賣完就收。',
+  tip:'店在信義區，不在北車周邊。12:00 集合後要馬上出發，按「路線」看大眾運輸怎麼走。'},
+
+/* ---------------- 北投・飯店周邊 ---------------- */
+{id:'hotel',area:'beitou',type:'stay',hide:1,name:'北投水美溫泉會館',addr:'台北市北投區光明路224號',tel:'02-2898-3838',
+  hours:'入住 15:00 起、退房 11:00',nearArea:'beitou',
+  desc:'今晚住宿。走路約 2–3 分鐘到捷運新北投站，旁邊就是北投公園。',
+  tipByDay:{1:'入住 15:00 起；午餐後若還太早，可先寄放行李再去逛。',2:'退房 11:00。要租車的話，先確認取車地點和營業時間。'}},
+{id:'tsuta',area:'beitou',type:'bar',name:'蔦燒日式居酒屋 北投店',addr:'台北市北投區溫泉路30巷24號',tel:'02-2893-1919',
+  hours:'17:00–00:00',
+  desc:'戰國風裝潢的串燒居酒屋，主打當天進貨的雞肉串與日本酒，吧台一個人也自在。生意好，可上 OpenTable 訂位。',
+  tip:'你們的備選餐廳。捷運北投站步行約 7 分鐘（部落客資料）。'},
+{id:'manlai',area:'beitou',type:'meal',name:'滿來溫泉拉麵',addr:'台北市北投區溫泉路25號',
+  hours:'平日 11:30–14:00、17:30–19:30；週六日 11:30–14:30、17:00–20:00',closed:[2],
+  desc:'白湯什錦拉麵，位在北投與新北投之間，營業時段短、冬天吃很暖。'},
+{id:'bomb',area:'beitou',type:'snack',name:'北投炸彈蔥油餅',addr:'台北市北投區光明路218號',
+  hours:'週一、二 11:30–19:00；週三至日 11:30–21:00',
+  desc:'外酥內爆漿的蔥油餅，可加蛋、起司、泡菜等。門牌 218 號，和飯店（224 號）在同一條路上。'},
+{id:'minquan',area:'beitou',type:'sweet',name:'明泉紅茶',addr:'台北市北投區光明路129號',
+  hours:'09:30–00:00',desc:'古早味紅茶與仙草系列，營業到午夜，逛完夜市回來買一杯。'},
+{id:'hanqi',area:'beitou',type:'meal',name:'漢奇肉羹店',addr:'台北市北投區光明路48號',
+  hours:'06:30–15:30',closed:[2],desc:'肉羹麵與排骨酥，清晨就開，適合 Day 2 退房前吃早餐。'},
+{id:'beitoumarket',area:'beitou',type:'meal',name:'北投市場（中繼市場）',addr:'台北市北投區磺港路33號',tel:'02-2891-0434',
+  hours:'07:00–15:00',closed:[1],
+  desc:'美食區在 D 棟，早上最熱鬧。滷肉飯、蚵仔麵、排骨酥麵、潤餅都在裡面；從新北投站走過去約 10 分鐘。',
+  tip:'多數攤位中午過後就收，Day 2 早餐最順路。'},
+{id:'aicai',area:'beitou',type:'meal',name:'矮仔財滷肉飯',addr:'台北市北投區磺港路33號D419（北投中繼市場）',
+  hours:'07:00–13:00',closed:[1,4],desc:'北投最有名的滷肉飯，紅燒蹄膀膠質多，常大排長龍。'},
+{id:'yingyang',area:'beitou',type:'meal',name:'營養蚵仔',q:'營養蚵仔 北投市場',addr:'北投市場二樓',
+  hours:'08:00–14:30',closed:[1],desc:'蚵仔麵、乾蚵，位在北投市場二樓。'},
+{id:'apo',area:'beitou',type:'meal',name:'北投市場阿婆麵',q:'阿婆麵 北投市場',addr:'北投市場內',
+  hours:'07:30–13:30',desc:'阿婆麵配紅燒肉、油豆腐，市場裡的老味道。'},
+{id:'jianji',area:'beitou',type:'meal',name:'簡記排骨酥麵',addr:'台北市北投區新市街47號',
+  hours:'07:00–19:30',desc:'酥炸排骨煮成湯麵，營業到傍晚，是市場裡比較晚收的選擇。'},
+{id:'ahong',area:'beitou',type:'snack',name:'阿泓潤餅',addr:'台北市北投區新市街63號',
+  hours:'06:30–14:00',closed:[2,5],desc:'餡料滿滿的潤餅，菜市場巷弄內，早餐帶著走很方便。'},
+{id:'doufu',area:'beitou',type:'sweet',name:'傳統之最豆花堂',addr:'台北市北投區大同街71號',
+  hours:'06:00–17:30',closed:[1,2],desc:'早起吃碗豆花，離捷運北投站不到 3 分鐘。'},
+{id:'gaoji',area:'beitou',type:'sweet',name:'高記茶莊',addr:'台北市北投區清江路25巷54號',
+  hours:'06:30–22:00',desc:'高記紅茶與袋裝茶飲，在地人愛的老茶莊。'},
+{id:'fengqing',area:'beitou',type:'meal',name:'丰清揚小吃店',addr:'台北市北投區中和街355號',
+  hours:'11:00–14:00、17:00–20:00',closed:[2],desc:'平價麵食與蛋炒飯，招牌是蔥蛋炒飯；從新北投站走約 10 分鐘。'},
+{id:'wujia',area:'beitou',type:'meal',name:'吳家牛肉麵',addr:'台北市北投區中央北路一段224號',
+  hours:'11:00–21:00',desc:'半筋半肉牛肉麵，位在北投文化公園一帶。'},
+{id:'digu',area:'beitou',type:'sight',name:'北投地熱谷',addr:'台北市北投區中山路30號之10',
+  hours:'09:00–17:00',closed:[1],
+  desc:'冒著白煙的溫泉湖，繞一圈不到 10 分鐘。離飯店走路約 10 分鐘內。',tip:'冬天傍晚日落早，下午先去比較好。'},
+{id:'museum',area:'beitou',type:'sight',name:'北投溫泉博物館',addr:'台北市北投區中山路2號',
+  hours:'請以 Google 地圖為準',desc:'日治時期浴場改建的博物館，紅磚建築很上相；離飯店走路約 10 分鐘內。'},
+
+/* ---------------- 士林夜市 ---------------- */
+{id:'shilinmarket',area:'shilin',type:'sight',name:'士林夜市',addr:'台北市士林區基河路101號',nearArea:'shilin',
+  hours:'約 16:00 起至深夜',q:'士林夜市 基河路101號',
+  desc:'台北最大夜市，主要沿大南路、大東路、文林路與基河路一帶。最近的捷運站是劍潭站。',
+  tip:'必比登攤位和大餅包小餅可以先排，其他邊走邊吃。'},
+{id:'ahui',area:'shilin',type:'snack',bib:1,name:'阿輝麵線',addr:'台北市士林區大南路52號',
+  hours:'15:30–23:30',desc:'慈諴宮（媽祖廟）前的排隊名攤，主打綜合麵線；米其林必比登常客。'},
+{id:'haoyou',area:'shilin',type:'meal',bib:1,name:'好朋友涼麵',addr:'台北市士林區大南路31號',
+  hours:'16:30–23:30',closed:[4],desc:'檸檬、榨菜加麻辣醬的涼麵，酸辣開胃；多年獲米其林必比登推介。'},
+{id:'haiyou',area:'shilin',type:'meal',bib:1,name:'海友十全排骨',addr:'台北市士林區大東路49號',
+  hours:'約 15:00–00:00（週五六較晚）',closed:[2],desc:'十全藥燉排骨湯頭暖胃，配滷肉飯或麵線，冬夜特別合適；米其林必比登。'},
+{id:'zhongji',area:'shilin',type:'snack',bib:1,name:'鍾記原上海生煎包',addr:'台北市士林區小東街38號',
+  hours:'15:00–21:00，賣完為止',closed:[3],desc:'現點現煎，鮮肉與高麗菜兩種；米其林必比登。賣完就收，建議早點排。'},
+{id:'zhongcheng',area:'shilin',type:'snack',name:'忠誠號蚵仔煎',addr:'台北市士林區大東路15-32號',tel:'02-2883-8833',
+  hours:'約 16:00–01:00',desc:'老字號，蚵仔煎之外，生炒花枝羹也很多人推。'},
+{id:'haodada',area:'shilin',type:'snack',name:'豪大大雞排',addr:'台北市士林區文林路113號',
+  hours:'約 16:30–01:30（週末較早開）',desc:'尺寸誇張的大雞排，排隊人潮不少。'},
+{id:'jiaxiang',area:'shilin',type:'snack',name:'家鄉炭烤雞排',addr:'台北市士林區基河路1號',
+  hours:'16:00–00:00',desc:'炭烤版雞排，香氣比油炸輕一點。'},
+{id:'changlin',area:'shilin',type:'snack',name:'長林記大餅包小餅',addr:'台北市士林區基河路101號',q:'長林記大餅包小餅 士林夜市',
+  hours:'約 14:30–22:00（各來源不一）',closed:[2],closedNote:'部分資料顯示週二公休',desc:'薄軟大餅裹酥脆小餅，鹹的有咖哩肉鬆，甜的有芝麻花生。位在士林市場 B1 小吃部。'},
+{id:'guojia',area:'shilin',type:'snack',name:'郭家蔥油餅',q:'郭家蔥油餅 士林夜市 文林路101巷',addr:'文林路101巷口',
+  hours:'15:00–00:00',desc:'現煎蔥油餅，可加蛋。'},
+{id:'hujiao',area:'shilin',type:'snack',name:'福州世祖胡椒餅',addr:'台北市士林區大南路45號',
+  hours:'16:00–00:00',desc:'爐壁現烤的胡椒餅，皮酥、內餡爆汁，建議放涼一下再咬。'},
+{id:'xiaoji',area:'shilin',type:'snack',name:'蕭記炭烤肉捲',addr:'台北市士林區大東路39號',
+  hours:'17:30–00:00',desc:'炭火烤的肉捲，一手拿著邊逛很方便。'},
+{id:'cheese',area:'shilin',type:'snack',name:'王子起司馬鈴薯',q:'王子起司馬鈴薯 士林夜市',addr:'基河路1號一帶（各來源門牌不一）',
+  hours:'約 16:00–00:00',desc:'起司淋在烤馬鈴薯上的熱食，冬天吃很滿足。'},
+{id:'oaji',area:'shilin',type:'snack',name:'蚵仔酥（士林市場地下美食街）',addr:'台北市士林區基河路101號 B1',q:'士林市場 地下美食街 基河路101號',
+  hours:'各攤約 15:00 起',desc:'士林市場 B1 美食街的招牌炸物之一，也是大餅包小餅所在的樓層。'},
+{id:'jinlong',area:'shilin',type:'meal',name:'金龍焢肉飯',q:'金龍焢肉飯 士林',addr:'夜市巷弄內（請用地圖搜尋）',
+  hours:'請以 Google 地圖為準',desc:'近 50 年的老店，焢肉飯可選偏肥或偏瘦，配滷白菜、苦瓜排骨湯，是夜市外的家常口味。'},
+{id:'dashanghai',area:'shilin',type:'snack',name:'大上海生煎包（士林夜市店）',addr:'台北市士林區文林路101巷10號1樓',
+  hours:'15:00–22:30',desc:'鍾記排太長時的另一個生煎包選擇。'},
+{id:'douraku',area:'shilin',type:'meal',name:'道樂拉麵 大北店',addr:'台北市士林區大北路9號',
+  hours:'12:00–14:00、17:00–22:00',desc:'豚骨拉麵與蛤蜊雞白湯拉麵，想吃一碗熱湯麵時的選項。'},
+{id:'daxia',area:'shilin',type:'meal',name:'大俠請留步',addr:'台北市士林區文林路188號',
+  hours:'17:00–23:50（週五六至 00:50）',desc:'中式料理混日式風格的餐酒館，想坐下來好好吃一頓時可以來，菜單有辣子雞與檸檬魚湯飯。'},
+{id:'tongluo',area:'shilin',type:'sweet',name:'士林夜市銅鑼燒',addr:'台北市士林區大東路15-13號',
+  hours:'18:00–22:00',closed:[1,2],desc:'手作銅鑼燒與鬆餅，週一二休息。'},
+{id:'xinfa',area:'shilin',type:'sweet',name:'辛發亭冰品',addr:'台北市士林區安平街1號',
+  hours:'15:00–00:00',desc:'抹茶紅豆雪花冰等，營業到午夜。'},
+{id:'huacang',area:'shilin',type:'sweet',name:'花藏雪 手作雪氷甘味处',addr:'台北市士林區大北路27號1樓',
+  hours:'13:00–21:00',desc:'宇治金時等和風雪花冰與提拉米蘇。'},
+{id:'naicha',area:'shilin',type:'sweet',name:'奶茶媽媽',q:'奶茶媽媽 士林夜市 文林路101巷',addr:'文林路101巷10號對面',
+  hours:'17:00–23:30',closed:[1],desc:'珍珠奶茶為主，另有仙草、檸檬系列。'},
+{id:'bao',area:'shilin',type:'sweet',name:'雹仔豆花',q:'雹仔豆花 士林夜市',addr:'士林夜市內（請用地圖搜尋）',
+  hours:'16:00–22:00',closed:[4],desc:'鹽滷豆花，口感偏扎實，吃完大餐後清口。'},
+{id:'yangrou',area:'shilin',type:'bar',name:'士林生炒羊肉',addr:'台北市士林區大東路21之3號',
+  hours:'週五至週日 17:00–21:00',closed:[1,2,3,4],desc:'生炒羊肉，冬天補一下；只在週五到週日營業。'},
+{id:'liumang',area:'shilin',type:'bar',name:'流氓熱炒（宵夜）',addr:'台北市士林區大東路16號',
+  hours:'01:00–04:30（週二休）',desc:'夜市打烊後才開的熱炒，牛肉炒麵、炒蛤仔。除非要熬夜，否則請跳過。'},
+
+/* ---------------- 陽明山 ---------------- */
+{id:'qingcaiyuan',area:'yms',type:'meal',name:'青菜園',addr:'台北市北投區竹子湖路55之11號',
+  hours:'11:00–19:30（有來源寫 18:30）',closed:[3],nearArea:'yms',
+  desc:'竹子湖的山產老店：放山白斬雞、米粉湯、地瓜湯、當季山菜。只收現金，有免費停車場但車位不多。',
+  tip:'假日與用餐時間常客滿要候位；若想早點吃，可以把順序換成先青菜園、再冷水坑。'},
+{id:'shanyuan',area:'yms',type:'meal',name:'山園野菜',addr:'台北市北投區竹子湖路55-12號旁',
+  hours:'11:00–20:00',closed:[2],desc:'白斬雞、地瓜湯、米粉湯、野菜，就在青菜園旁，客滿時的備案。'},
+{id:'guanchen',area:'yms',type:'meal',name:'冠宸食館',addr:'台北市北投區竹子湖路67號',tel:'02-2862-6408',
+  hours:'10:30–14:30',desc:'竹子湖的土雞餐廳，招牌有土雞與芋香糕；午餐時段為主。'},
+{id:'guxiang',area:'yms',type:'meal',name:'故鄉土雞城',q:'故鄉土雞城 竹子湖 海芋大道',addr:'竹子湖路海芋大道一帶',tel:'02-2861-5736',
+  hours:'09:00–20:00',desc:'土雞、地瓜湯，營業時間較長。'},
+{id:'songzhu',area:'yms',type:'meal',bib:1,name:'松竹園',addr:'台北市士林區永公路546號',tel:'02-2861-6261',
+  hours:'11:30–20:30',desc:'天天客滿的土雞店，以油亮雞皮和饅頭聞名，被列為米其林必比登。位置在永公路，靠近野人花園一帶。'},
+{id:'futian',area:'yms',type:'meal',name:'福田園農場（桶仔雞）',addr:'台北市士林區菁山路131巷18號',
+  hours:'09:00–17:00（午餐 11:00–15:00）',closed:[1],desc:'桶仔雞與農場景色，菁山路沿線。'},
+{id:'yeren',area:'yms',type:'sweet',name:'野人花園',addr:'台北市士林區菁山路131巷13-1號',
+  hours:'請以 Google 地圖為準',desc:'玻璃屋森林系景觀咖啡，適合爬完山後休息。'},
+{id:'haoyang',area:'yms',type:'sweet',name:'好樣秘境（咖啡）',addr:'台北市士林區菁山路136-1號',
+  hours:'請以 Google 地圖為準',desc:'藏在小城門後的咖啡店，下午時段可以直接去。'},
+{id:'hejiI',area:'yms',type:'meal',name:'何記麻油雞湯',addr:'台北市士林區平菁街20-2號',
+  hours:'週六日 10:00–17:00（平日請確認）',desc:'麻油雞湯、麻油麵線、山菜炒羊肉，冬天上山的暖胃選擇。'},
+{id:'caoshan',area:'yms',type:'meal',name:'草山風情藥膳餐廳',addr:'台北市士林區平菁街16號',
+  hours:'週六日 08:30–15:30（平日請確認）',desc:'麻油雞湯、麻油麵線與茶葉蛋，平菁街上。'},
+{id:'huangchi',area:'yms',type:'meal',name:'皇池溫泉御膳館',addr:'台北市北投區紗帽路42-1號',
+  hours:'24 小時',desc:'北投山區的溫泉餐廳，紅蟳砂鍋粥是招牌；用餐滿額可換湯屋。位置在紗帽路，從北投上山時順路。'},
+
+{id:'lengshuikeng',area:'yms',type:'sight',name:'冷水坑遊客服務站',addr:'台北市士林區菁山路101巷170號',tel:'02-2861-0036',
+  hours:'09:00–16:30',nearArea:'yms',
+  desc:'冷水坑的起點，有販賣部與廁所。繞牛奶湖、菁山吊橋、生態池一圈約半小時，也是接擎天崗的冷擎步道起點。',
+  tip:'冬天山上比市區冷、起霧多，日落約 17:00 前後，記得保暖與預留下山時間。'},
+{id:'milklake',area:'yms',type:'sight',name:'牛奶湖・菁山吊橋・冷水坑生態池',q:'菁山吊橋 冷水坑',addr:'冷水坑步道圈（從遊客服務站步行 5 分鐘到吊橋）',
+  hours:'全天',desc:'冷水坑最輕鬆的短步道：繞完約 30 分鐘，沿途指標清楚。'},
+{id:'footbath',area:'yms',type:'sight',name:'冷水坑溫泉浴室（免費足湯）',addr:'台北市士林區菁山路101巷175號',
+  hours:'場次制：06:00–08:30／10:00–12:30／14:00–16:30／18:00–20:00',closed:[1],closedNote:'週一公休；場次時間請以現場公告為準',
+  desc:'免費足湯與公共浴室，對面就是收費停車場。公共浴室記得自備浴巾。'},
+{id:'lengqing',area:'yms',type:'sight',name:'冷擎步道（冷水坑 → 擎天崗）',q:'冷擎步道',addr:'菁山路101巷',
+  hours:'全天',desc:'連接冷水坑與擎天崗的步道，有落羽松小徑。10–12 月是芒草季，景色最好。'},
+{id:'qingtian',area:'yms',type:'sight',name:'擎天崗',addr:'台北市士林區菁山路101巷246號',
+  hours:'全天',desc:'遼闊草原，常見水牛悠閒吃草。停車場收費（小客車約 30 元／小時，建議用悠遊卡等電子票證），假日可能排很久。'},
+{id:'dream',area:'yms',type:'sight',name:'夢幻湖・七星山步道區',q:'夢幻湖 陽明山',addr:'陽明山國家公園',
+  hours:'全天',desc:'生態濕地，湖中有稀有的台灣水韭，可接七星山步道。從停車場走到湖約 20 分鐘。'},
+{id:'xiaoyoukeng',area:'yms',type:'sight',name:'小油坑',q:'小油坑 遊客服務站',addr:'陽明山國家公園',
+  hours:'請以 Google 地圖為準',desc:'硫磺噴氣孔景觀，也是七星山步道的登山口之一。'},
+{id:'zhuzihu',area:'yms',type:'sight',name:'竹子湖',q:'竹子湖 陽明山',addr:'北投區竹子湖路一帶',
+  hours:'全天',desc:'青菜園所在的田園聚落。海芋與繡球花季在 3/13–6/21，現在是淡季，主要是來吃山產與看田園風景。',
+  tip:'假日 09:00–18:00 竹子湖地區有單向順行管制。'},
+{id:'clock',area:'yms',type:'sight',name:'陽明山花鐘',q:'陽明山花鐘',addr:'湖山路二段（陽明山公園）',
+  hours:'全天',desc:'陽明山公園的經典打卡點，花鐘前廣場停車約 20 元／小時（30 分鐘內免費）。'},
+{id:'tianlai',area:'yms',type:'sight',name:'天籟溫泉煮蛋星巴克',addr:'新北市金山區名流路1-7號',
+  hours:'10:30–17:00',desc:'金山側的景觀咖啡，可以煮溫泉蛋，入園不用低消。需另外開車過去。'},
+
+/* ---------------- 其他（只出現在行程裡） ---------------- */
+{id:'rent',area:'beitou',type:'svc',hide:1,name:'租車（取車地點待定）',q:'北投 租車',route:false,noOrigin:1,
+  desc:'取車地點確定後，可把導航起點改成取車處；下一站的「導航」會用你手機的目前位置當起點。'}
+];
+
+var PL = {};
+PLACES.forEach(function(p){ PL[p.id] = p; });
+
+/* ---------------- 預設行程 ---------------- */
+var DEFAULT_PLAN = {
+  1:[
+    {pid:'station',time:'12:00'},
+    {pid:'jinzhu',time:'12:30–13:00'},
+    {pid:'hotel',time:'下午（15:00 後入住）'},
+    {pid:'digu',time:'下午空檔',opt:1},
+    {pid:'museum',time:'下午空檔',opt:1},
+    {pid:'shilinmarket',time:'19:00'},
+    {pid:'tsuta',time:'夜市前／後',opt:1}
+  ],
+  2:[
+    {pid:'beitoumarket',time:'退房前早餐',opt:1},
+    {pid:'hotel',time:'11:00 退房'},
+    {pid:'rent',time:'取車'},
+    {pid:'lengshuikeng',time:'中午過後'},
+    {pid:'qingcaiyuan',time:'用餐'}
+  ]
+};
+var DAY_TITLE = {
+  1:['市區 → 北投 → 士林夜市','午餐在信義區，晚上逛夜市'],
+  2:['退房 → 租車 → 陽明山','冷水坑散步，青菜園吃山產']
+};
+
+/* =====================================================================
+   狀態
+   ===================================================================== */
+var LS_KEY = 'tpe-trip-v1';
+var uidSeq = 0;
+function uid(){ uidSeq += 1; return 'u' + Date.now().toString(36) + uidSeq; }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function defaultState(){
+  var s = {d1:'',d2:'',mode:{1:'transit',2:'driving'},opt:{1:false,2:false},plan:{1:[],2:[]}};
+  [1,2].forEach(function(d){
+    s.plan[d] = DEFAULT_PLAN[d].map(function(x){ var y = clone(x); y.uid = uid(); return y; });
+  });
+  return s;
+}
+function loadState(){
+  var base = defaultState();
+  try{
+    var raw = window.localStorage.getItem(LS_KEY);
+    if(!raw) return base;
+    var s = JSON.parse(raw);
+    if(!s || !s.plan) return base;
+    [1,2].forEach(function(d){
+      var arr = Array.isArray(s.plan[d]) ? s.plan[d] : base.plan[d];
+      base.plan[d] = arr.filter(function(x){ return x && PL[x.pid]; }).map(function(x){
+        return {uid:x.uid || uid(), pid:x.pid, time:String(x.time || ''), opt:x.opt ? 1 : 0};
+      });
+      if(s.mode && ['transit','driving','walking'].indexOf(s.mode[d]) > -1) base.mode[d] = s.mode[d];
+      if(s.opt) base.opt[d] = !!s.opt[d];
+    });
+    if(typeof s.d1 === 'string') base.d1 = s.d1;
+    if(typeof s.d2 === 'string') base.d2 = s.d2;
+  }catch(e){}
+  return base;
+}
+var state = loadState();
+function save(){ try{ window.localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+
+/* =====================================================================
+   小工具
+   ===================================================================== */
+function $(s,r){ return (r||document).querySelector(s); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var WD = ['日','一','二','三','四','五','六'];
+var MODE_LABEL = {transit:'大眾運輸',driving:'開車',walking:'步行'};
+
+function dowOf(str){
+  if(!str) return null;
+  var d = new Date(str + 'T12:00:00');
+  return isNaN(d.getTime()) ? null : d.getDay();
+}
+function addDay(str,n){
+  var d = new Date(str + 'T12:00:00');
+  d.setDate(d.getDate() + n);
+  var m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + m + '-' + dd;
+}
+function dateLabel(str){
+  var w = dowOf(str);
+  if(w === null) return '';
+  var p = str.split('-');
+  return Number(p[1]) + '/' + Number(p[2]) + '（週' + WD[w] + '）';
+}
+function dateOfDay(d){ return d === 1 ? state.d1 : state.d2; }
+function warnings(p, days){
+  var out = [];
+  if(!p.closed) return out;
+  days.forEach(function(d){
+    var w = dowOf(dateOfDay(d));
+    if(w !== null && p.closed.indexOf(w) > -1) out.push('Day ' + d + '（週' + WD[w] + '）可能公休');
+  });
+  return out;
+}
+function placeDays(p){
+  var days = [];
+  [1,2].forEach(function(d){ if(state.plan[d].some(function(x){ return x.pid === p.id; })) days.push(d); });
+  return days.length ? days : AREAS[p.area].days;
+}
+
+/* ---- Google Maps ---- */
+function mq(p){ return p.q || (p.addr ? (p.name + ' ' + p.addr) : p.name); }
+function mapUrl(p){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mq(p)); }
+function dirUrl(origin, dest, mode, waypoints){
+  var u = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(mq(dest)) + '&travelmode=' + mode;
+  if(origin) u += '&origin=' + encodeURIComponent(mq(origin));
+  if(waypoints && waypoints.length) u += '&waypoints=' + waypoints.map(function(w){ return encodeURIComponent(mq(w)); }).join('%7C');
+  return u;
+}
+var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+var ICON_NAV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>';
+
+/* ---- toast ---- */
+var toastTimer;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2000);
+}
+
+/* =====================================================================
+   行程頁
+   ===================================================================== */
+function prevStop(items, i){
+  var cur = items[i];
+  for(var j = i - 1; j >= 0; j--){
+    if(cur.opt || !items[j].opt) return items[j];
+  }
+  return null;
+}
+
+function stopHTML(it, i, d, items){
+  var p = PL[it.pid], area = AREAS[p.area];
+  var warns = warnings(p, [d]);
+  var note = p.closedNote && warns.length ? p.closedNote : '';
+  var prev = prevStop(items, i);
+  var prevP = prev ? PL[prev.pid] : null;
+  var origin = (prevP && !prevP.noOrigin) ? prevP : null;
+  var mode = state.mode[d];
+  var routeBtn = '';
+  if(p.route !== false){
+    var label = origin ? '路線' : '導航';
+    var title = origin ? ('從「' + prevP.name + '」到這裡（' + MODE_LABEL[mode] + '）') : '從目前位置導航到這裡';
+    routeBtn = '<a class="btn ghost sm" href="' + esc(dirUrl(origin, p, mode)) + '" target="_blank" rel="noopener" title="' + esc(title) + '">' + ICON_NAV + label + '</a>';
+  }
+  var near = p.nearArea ? '<button class="btn soft sm" type="button" data-act="near" data-area="' + p.nearArea + '">看周邊美食</button>' : '';
+  var info = [];
+  if(p.hours) info.push('<span><b>營業</b> ' + esc(p.hours) + '</span>');
+  if(p.addr) info.push('<span><b>地址</b> ' + esc(p.addr) + '</span>');
+  if(p.tel) info.push('<span><b>電話</b> <a href="tel:' + esc(p.tel.replace(/[^0-9+]/g,'')) + '">' + esc(p.tel) + '</a></span>');
+  return '' +
+  '<li class="stop ' + area.cls + (it.opt ? ' is-opt' : '') + '" data-uid="' + it.uid + '">' +
+    '<div class="node" aria-hidden="true">' + (i + 1) + '</div>' +
+    '<div class="stop-body">' +
+      '<div class="stop-top">' +
+        '<input class="time" data-act="time" value="' + esc(it.time) + '" placeholder="時間" aria-label="時間（可編輯）">' +
+        (it.opt ? '<span class="badge opt">選填</span>' : '') +
+        (p.bib ? '<span class="badge bib">米其林必比登</span>' : '') +
+        warns.map(function(w){ return '<span class="badge warn">⚠ ' + esc(w) + '</span>'; }).join('') +
+      '</div>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      '<p>' + esc(p.desc) + '</p>' +
+      ((p.tipByDay && p.tipByDay[d]) || p.tip ? '<p class="tip">' + esc((p.tipByDay && p.tipByDay[d]) || p.tip) + '</p>' : '') +
+      (note ? '<p class="tip" style="background:#ffe3df;color:#8c1d10">' + esc(note) + '</p>' : '') +
+      '<p class="meta">' + info.join(' ・ ') + '</p>' +
+      '<div class="actions">' +
+        '<a class="btn sm" href="' + esc(mapUrl(p)) + '" target="_blank" rel="noopener">' + ICON_PIN + '地圖</a>' +
+        routeBtn + near +
+        '<span class="grow"></span>' +
+        '<span class="moves">' +
+          '<button class="iconbtn" type="button" data-act="up" aria-label="上移"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+          '<button class="iconbtn" type="button" data-act="down" aria-label="下移"' + (i === items.length - 1 ? ' disabled' : '') + '>↓</button>' +
+          '<button class="iconbtn" type="button" data-act="optToggle" aria-label="切換選填" title="切換選填">' + (it.opt ? '＋' : '？') + '</button>' +
+          '<button class="iconbtn" type="button" data-act="remove" aria-label="從行程移除">✕</button>' +
+        '</span>' +
+      '</div>' +
+    '</div>' +
+  '</li>';
+}
+
+function dayRouteHTML(d){
+  var mode = state.mode[d];
+  var items = state.plan[d].filter(function(it){ return state.opt[d] || !it.opt; });
+  var stops = items.map(function(it){ return PL[it.pid]; }).filter(function(p){ return p.route !== false; });
+  if(mode === 'transit'){
+    return '<span class="tools-note">大眾運輸不支援多點路線，請用每一站的「路線」按鈕；想一次看全程請改選「開車」或「步行」。</span>';
+  }
+  if(stops.length < 2){
+    return '<span class="tools-note">行程至少要有兩站才能產生全日路線。</span>';
+  }
+  var cut = stops.length > 10;
+  var use = cut ? stops.slice(0, 10) : stops;
+  var url = dirUrl(use[0], use[use.length - 1], mode, use.slice(1, -1));
+  return '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + ICON_NAV + '用 Google 地圖開 Day ' + d + ' 全日路線</a>' +
+    (cut ? '<span class="tools-note">Google 地圖單次最多 10 站，已取前 10 站。</span>' : '') +
+    (d === 2 ? '<span class="tools-note">全日路線不含「租車」這一站；取車地點確定後再調整起點。</span>' : '');
+}
+
+function dayHTML(d){
+  var items = state.plan[d];
+  var dl = dateLabel(dateOfDay(d));
+  var mode = state.mode[d];
+  var segs = ['driving','walking','transit'].map(function(m){
+    return '<button type="button" data-act="mode" data-day="' + d + '" data-mode="' + m + '" aria-pressed="' + (mode === m) + '">' + MODE_LABEL[m] + '</button>';
+  }).join('');
+  return '' +
+  '<section class="day day' + d + '" aria-labelledby="dh' + d + '">' +
+    '<div class="day-head">' +
+      '<span class="day-tag">DAY ' + d + '</span>' +
+      '<h2 class="day-title" id="dh' + d + '">' + esc(DAY_TITLE[d][0]) + '<small>' + esc(DAY_TITLE[d][1]) + (dl ? '　' + esc(dl) : '') + '</small></h2>' +
+    '</div>' +
+    '<div class="day-tools">' +
+      '<span class="chk" style="font-weight:700">交通方式</span>' +
+      '<span class="seg" role="group" aria-label="Day ' + d + ' 交通方式">' + segs + '</span>' +
+      '<label class="chk"><input type="checkbox" data-act="optAll" data-day="' + d + '"' + (state.opt[d] ? ' checked' : '') + '> 全日路線包含「選填」站</label>' +
+      dayRouteHTML(d) +
+    '</div>' +
+    (items.length ? '<ol class="stops">' + items.map(function(it,i){ return stopHTML(it,i,d,items); }).join('') + '</ol>'
+                  : '<p class="empty">這天還沒有行程。到「美食・景點」分頁按「＋ Day ' + d + '」加入。</p>') +
+    '<div class="day-foot"><button class="btn soft sm a-' + (d === 1 ? 'shilin' : 'yms') + '" type="button" data-act="goExplore">＋ 加店家／景點</button></div>' +
+  '</section>';
+}
+
+function renderPlan(){
+  $('#planRoot').innerHTML = dayHTML(1) + dayHTML(2);
+}
+
+/* =====================================================================
+   探索頁
+   ===================================================================== */
+var F = {area:'all', type:'all', bib:false, open:false, q:''};
+
+function buildFilters(){
+  var ar = $('#fArea');
+  var items = [['all','全部']].concat(['beitou','shilin','yms','city'].map(function(k){ return [k, AREAS[k].label]; }));
+  ar.insertAdjacentHTML('beforeend', items.map(function(x){
+    return '<button class="chip" type="button" data-f="area" data-v="' + x[0] + '" aria-pressed="' + (F.area === x[0]) + '">' + esc(x[1]) + '</button>';
+  }).join(''));
+  var ty = $('#fType');
+  var titems = [['all','全部']].concat(TYPE_FILTER.map(function(k){ return [k, TYPES[k]]; }));
+  ty.insertAdjacentHTML('beforeend', titems.map(function(x){
+    return '<button class="chip" type="button" data-f="type" data-v="' + x[0] + '" aria-pressed="' + (F.type === x[0]) + '">' + esc(x[1]) + '</button>';
+  }).join(''));
+}
+function syncFilterUI(){
+  document.querySelectorAll('[data-f]').forEach(function(b){
+    b.setAttribute('aria-pressed', String(F[b.getAttribute('data-f')] === b.getAttribute('data-v')));
+  });
+  $('#fBib').setAttribute('aria-pressed', String(F.bib));
+  $('#fOpen').setAttribute('aria-pressed', String(F.open));
+}
+
+function cardHTML(p){
+  var area = AREAS[p.area];
+  var days = placeDays(p);
+  var warns = warnings(p, days);
+  var info = [];
+  if(p.hours) info.push('<span><b>營業</b> ' + esc(p.hours) + '</span>');
+  if(p.addr) info.push('<span><b>地址</b> ' + esc(p.addr) + (p.addr.indexOf('（') === -1 && /[路街]/.test(p.addr) ? ' <button class="copy" type="button" data-act="copy" data-id="' + p.id + '">複製</button>' : '') + '</span>');
+  if(p.tel) info.push('<span><b>電話</b> <a href="tel:' + esc(p.tel.replace(/[^0-9+]/g,'')) + '">' + esc(p.tel) + '</a></span>');
+  var inPlan = function(d){ return state.plan[d].some(function(x){ return x.pid === p.id; }); };
+  var addBtns = [1,2].map(function(d){
+    var on = inPlan(d);
+    return '<button class="btn sm ' + (on ? 'on' : 'ghost') + '" type="button" data-act="toggleAdd" data-id="' + p.id + '" data-day="' + d + '" aria-pressed="' + on + '">' + (on ? '✓ Day ' + d : '＋ Day ' + d) + '</button>';
+  }).join('');
+  return '' +
+  '<article class="card ' + area.cls + '">' +
+    '<div class="tags">' +
+      '<span class="badge">' + esc(area.label) + '</span>' +
+      '<span class="badge" style="background:#efe9db;color:#4d473a">' + esc(TYPES[p.type]) + '</span>' +
+      (p.bib ? '<span class="badge bib">米其林必比登</span>' : '') +
+      warns.map(function(w){ return '<span class="badge warn">⚠ ' + esc(w) + '</span>'; }).join('') +
+    '</div>' +
+    '<h3>' + esc(p.name) + '</h3>' +
+    '<p>' + esc(p.desc) + '</p>' +
+    (p.closedNote && warns.length ? '<p class="info" style="color:#8c1d10">' + esc(p.closedNote) + '</p>' : '') +
+    '<div class="info">' + info.join('') + '</div>' +
+    '<div class="actions">' +
+      '<a class="btn sm" href="' + esc(mapUrl(p)) + '" target="_blank" rel="noopener">' + ICON_PIN + 'Google 地圖</a>' +
+      addBtns +
+    '</div>' +
+  '</article>';
+}
+
+var AREA_ORDER = ['beitou','shilin','yms','city'];
+function renderExplore(){
+  var q = F.q.trim().toLowerCase();
+  var list = PLACES.filter(function(p){
+    if(p.hide) return false;
+    if(F.area !== 'all' && p.area !== F.area) return false;
+    if(F.type !== 'all' && p.type !== F.type) return false;
+    if(F.bib && !p.bib) return false;
+    if(F.open && warnings(p, placeDays(p)).length) return false;
+    if(q){
+      var hay = (p.name + ' ' + p.desc + ' ' + (p.addr || '') + ' ' + (p.hours || '') + ' ' + (p.bib ? '米其林 必比登' : '')).toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  if(F.area === 'all'){
+    list = list.map(function(p,i){ return {p:p,i:i}; }).sort(function(a,b){
+      var d = AREA_ORDER.indexOf(a.p.area) - AREA_ORDER.indexOf(b.p.area);
+      return d || (a.i - b.i);
+    }).map(function(x){ return x.p; });
+  }
+  $('#count').textContent = '共 ' + list.length + ' 筆' + ((dowOf(state.d1) !== null || dowOf(state.d2) !== null) ? '（已依你的旅行日期標示可能公休）' : '');
+  $('#grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty" style="grid-column:1/-1">沒有符合條件的地點，試著放寬篩選。</p>';
+}
+
+/* =====================================================================
+   注意事項
+   ===================================================================== */
+var TIPS = [
+  {cls:'a-city',title:'Day 1 時間怎麼抓',items:[
+    '金珠食堂在信義區福德街，不在北車周邊；12:00 集合後馬上走，午餐時段是 11:00–14:00。',
+    '店面小、賣完就收；出發前可打 02-2727-8893 確認當天有營業（外送平台只列週一至週六）。',
+    '從北投到士林夜市，最近的捷運站是劍潭站；用行程頁「路線」按鈕即時查車程。']},
+  {cls:'a-shilin',title:'士林夜市吃法',items:[
+    '19:00 是人多的時段，米其林必比登的攤位（阿輝麵線、好朋友涼麵、海友十全排骨、鍾記生煎包）可以先分頭排。',
+    '部分攤位有固定公休：涼麵週四、生煎包週三、十全排骨週二、銅鑼燒週一二。填上日期就會自動標示。',
+    '夜市以現金為主，帶些零錢；路邊還有燒烤杏鮑菇、炸鮮奶、炸冰淇淋等沒有固定店名的攤位，邊逛邊找。']},
+  {cls:'a-yms',title:'Day 2 開車上山',items:[
+    '例假日（含週休二日）仰德大道有上山管制 08:00–15:00、下山管制 14:00–18:00，自小客車需通行證；竹子湖地區 09:00–18:00 有單向順行管制。實際以警方當天公告為準，導航選路時可避開。',
+    '假日擎天崗、冷水坑停車位很緊，尖峰排隊可能超過 1 小時。擎天崗停車約 30 元／小時，建議備悠遊卡；冷水坑收費停車場也以電子票證為主。',
+    '青菜園有免費停車場但車位少，只收現金。']},
+  {cls:'a-yms',title:'冬天上陽明山',items:[
+    '山上比市區冷、潮濕、常起霧：帶外套、防風防水、好走的鞋。',
+    '12 月日落約 17:00 前後，山區更早暗，下山不要拖太晚。',
+    '10–12 月是芒草季，擎天崗、冷水坑一帶景色最好。竹子湖的海芋與繡球花季是 3/13–6/21，現在是淡季。',
+    '冷水坑足湯與公共浴室免費，場次制（週一公休），要泡記得帶毛巾。']},
+  {cls:'a-beitou',title:'住宿與北投',items:[
+    '北投水美溫泉會館：入住 15:00、退房 11:00，走路約 2–3 分鐘到新北投站。',
+    '午餐吃完若早於 15:00，可先寄放行李，去逛地熱谷與溫泉博物館（已放在 Day 1 選填行程）。',
+    'Day 2 想吃早餐：北投市場 07:00 開始，漢奇肉羹、傳統之最豆花堂也很早開。']},
+  {cls:'a-city',title:'關於資料與這個網頁',items:[
+    '店家資訊整理自公開網路文章，截至 2026-12-10；個別來源常有出入，請以 Google 地圖即時資訊與電話為準。',
+    '你加的店、排的順序、改的時間與日期，都存在這台裝置的瀏覽器裡，不會上傳。換手機或清除瀏覽資料就會還原。',
+    '想改預設行程或加店，直接編輯 index.html 裡的 PLACES 與 DEFAULT_PLAN。']}
+];
+function renderTips(){
+  $('#tipsRoot').innerHTML = TIPS.map(function(t){
+    return '<section class="tip-card ' + t.cls + '"><h3><span class="dot"></span>' + esc(t.title) + '</h3><ul>' +
+      t.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>';
+  }).join('');
+}
+
+/* =====================================================================
+   事件
+   ===================================================================== */
+function showTab(name, push){
+  ['plan','explore','tips'].forEach(function(k){
+    var sel = k === name;
+    $('#p-' + k).hidden = !sel;
+    $('#t-' + k).setAttribute('aria-selected', String(sel));
+  });
+  if(push){ try{ history.replaceState(null,'','#' + name); }catch(e){} window.scrollTo({top:0}); }
+  if(name === 'explore') renderExplore();
+}
+
+function findItem(el){
+  var li = el.closest('.stop');
+  if(!li) return null;
+  var uidv = li.getAttribute('data-uid'), res = null;
+  [1,2].forEach(function(d){
+    state.plan[d].forEach(function(it,i){ if(it.uid === uidv) res = {d:d,i:i,it:it}; });
+  });
+  return res;
+}
+
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(txt).then(function(){ toast('已複製地址'); }, function(){ toast('無法複製，請手動選取'); });
+  }
+  toast('此瀏覽器不支援一鍵複製');
+}
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-tab],[data-act],[data-f],#fBib,#fOpen,#resetBtn');
+  if(!t) return;
+
+  if(t.hasAttribute('data-tab')){ showTab(t.getAttribute('data-tab'), true); return; }
+
+  if(t.hasAttribute('data-f')){
+    F[t.getAttribute('data-f')] = t.getAttribute('data-v');
+    syncFilterUI(); renderExplore(); return;
+  }
+  if(t.id === 'fBib'){ F.bib = !F.bib; syncFilterUI(); renderExplore(); return; }
+  if(t.id === 'fOpen'){
+    if(dowOf(state.d1) === null && dowOf(state.d2) === null) toast('先在「行程」分頁填入旅行日期');
+    F.open = !F.open; syncFilterUI(); renderExplore(); return;
+  }
+  if(t.id === 'resetBtn'){
+    if(t.getAttribute('data-confirm') === '1'){
+      var keep = {d1:state.d1,d2:state.d2};
+      state = defaultState(); state.d1 = keep.d1; state.d2 = keep.d2;
+      save(); renderPlan(); renderExplore();
+      t.textContent = '還原預設行程'; t.removeAttribute('data-confirm');
+      toast('已還原預設行程');
+    }else{
+      t.setAttribute('data-confirm','1'); t.textContent = '再按一次確認還原';
+      setTimeout(function(){ t.removeAttribute('data-confirm'); t.textContent = '還原預設行程'; }, 3000);
+    }
+    return;
+  }
+
+  var act = t.getAttribute('data-act');
+  if(act === 'goExplore'){ showTab('explore', true); return; }
+  if(act === 'near'){
+    F.area = t.getAttribute('data-area'); F.type = 'all'; F.bib = false; F.open = false; F.q = '';
+    $('#fQ').value = ''; syncFilterUI(); showTab('explore', true); return;
+  }
+  if(act === 'mode'){
+    state.mode[Number(t.getAttribute('data-day'))] = t.getAttribute('data-mode');
+    save(); renderPlan(); return;
+  }
+  if(act === 'copy'){ var pp = PL[t.getAttribute('data-id')]; if(pp) copyText(pp.addr); return; }
+  if(act === 'toggleAdd'){
+    var p = PL[t.getAttribute('data-id')], d = Number(t.getAttribute('data-day'));
+    var idx = -1;
+    state.plan[d].forEach(function(x,i){ if(idx === -1 && x.pid === p.id) idx = i; });
+    if(idx > -1){ state.plan[d].splice(idx,1); toast('已從 Day ' + d + ' 移除「' + p.name + '」'); }
+    else{ state.plan[d].push({uid:uid(),pid:p.id,time:'',opt:0}); toast('已加入 Day ' + d + '：' + p.name); }
+    save(); renderPlan(); renderExplore(); return;
+  }
+  var ref = findItem(t);
+  if(!ref) return;
+  var arr = state.plan[ref.d];
+  if(act === 'up' && ref.i > 0){ var a = arr[ref.i - 1]; arr[ref.i - 1] = arr[ref.i]; arr[ref.i] = a; }
+  else if(act === 'down' && ref.i < arr.length - 1){ var b = arr[ref.i + 1]; arr[ref.i + 1] = arr[ref.i]; arr[ref.i] = b; }
+  else if(act === 'remove'){ arr.splice(ref.i,1); toast('已移除「' + PL[ref.it.pid].name + '」'); }
+  else if(act === 'optToggle'){ ref.it.opt = ref.it.opt ? 0 : 1; }
+  else return;
+  save(); renderPlan(); renderExplore();
+});
+
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(t.matches('input.time')){
+    var ref = findItem(t);
+    if(ref){ ref.it.time = t.value; save(); }
+  }else if(t.id === 'fQ'){
+    F.q = t.value; renderExplore();
+  }
+});
+
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(t.id === 'd1'){
+    state.d1 = t.value;
+    if(state.d1 && (!state.d2 || state.d2 <= state.d1)){ state.d2 = addDay(state.d1,1); $('#d2').value = state.d2; }
+    afterDate();
+  }else if(t.id === 'd2'){
+    state.d2 = t.value; afterDate();
+  }else if(t.getAttribute && t.getAttribute('data-act') === 'optAll'){
+    state.opt[Number(t.getAttribute('data-day'))] = t.checked; save(); renderPlan();
+  }
+});
+function afterDate(){
+  save(); renderPlan(); renderExplore();
+  var n = 0;
+  [1,2].forEach(function(d){ state.plan[d].forEach(function(it){ if(!it.opt && warnings(PL[it.pid],[d]).length) n++; }); });
+  var hint = $('#dateHint');
+  if(dowOf(state.d1) === null && dowOf(state.d2) === null){
+    hint.textContent = '填入日期後，行程與店家卡片會自動標出「那天可能公休」的店。';
+  }else if(n){
+    hint.textContent = '⚠ 行程裡有 ' + n + ' 站在你選的日期可能公休，已用紅色標籤標出。';
+  }else{
+    hint.textContent = '行程中的必去站點，在你選的日期都沒有已知的公休。';
+  }
+}
+
+/* =====================================================================
+   啟動
+   ===================================================================== */
+buildFilters();
+renderTips();
+$('#d1').value = state.d1;
+$('#d2').value = state.d2;
+renderPlan();
+afterDate();
+var h = (location.hash || '').replace('#','');
+showTab(['plan','explore','tips'].indexOf(h) > -1 ? h : 'plan', false);
+})();
+</script>
+</body>
+</html>
